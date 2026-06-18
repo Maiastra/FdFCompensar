@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta de Formación — DEKO INC</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --c-bg: #FAFAF8;
+    --c-surface: #FFFFFF;
+    --c-border: #E8E5DD;
+    --c-border-strong: #C8C4B8;
+    --c-text: #1A1916;
+    --c-muted: #6B6860;
+    --c-amber-light: #FFF8EC;
+    --c-amber: #BA7517;
+    --c-amber-dark: #633806;
+    --c-teal-light: #E1F5EE;
+    --c-teal: #0F6E56;
+    --c-teal-dark: #085041;
+    --c-coral-light: #FAECE7;
+    --c-coral: #993C1D;
+    --c-purple-light: #EEEDFE;
+    --c-purple: #534AB7;
+    --c-purple-dark: #3C3489;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--c-bg);
+    color: var(--c-text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .hero {
+    background: var(--c-text);
+    color: #FAFAF8;
+    padding: 72px 48px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #EF9F27;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4.5vw, 50px);
+    line-height: 1.15;
+    max-width: 600px;
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: #EF9F27;
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(250,250,248,0.65);
+    max-width: 520px;
+    margin-bottom: 36px;
+    line-height: 1.75;
+  }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    background: rgba(255,255,255,0.08);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: rgba(250,250,248,0.8);
+  }
+
+  .nav-bar {
+    background: var(--c-surface);
+    border-bottom: 0.5px solid var(--c-border);
+    position: sticky; top: 0; z-index: 10;
+    padding: 0 48px;
+    display: flex; gap: 0;
+    overflow-x: auto;
+  }
+  .nav-btn {
+    background: none; border: none; cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 13px; font-weight: 500;
+    color: var(--c-muted);
+    padding: 14px 16px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .nav-btn:hover { color: var(--c-text); }
+  .nav-btn.active { color: var(--c-text); border-color: var(--c-text); }
+
+  .section { padding: 56px 48px; border-bottom: 0.5px solid var(--c-border); display: none; }
+  .section.visible { display: block; }
+
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: 32px;
+  }
+  .section-lead {
+    font-size: 16px;
+    color: var(--c-muted);
+    max-width: 620px;
+    margin-bottom: 36px;
+    line-height: 1.75;
+  }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--c-surface);
+    border: 0.5px solid var(--c-border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+  }
+  .card-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
+  .card h3 { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .card p { font-size: 13px; color: var(--c-muted); line-height: 1.55; }
+
+  .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 32px; }
+  .pain-card {
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    border-left: 3px solid;
+  }
+  .pain-card.sobrecarga { background: var(--c-coral-light); border-color: #D85A30; }
+  .pain-card.calidad    { background: var(--c-amber-light); border-color: #BA7517; }
+  .pain-card.clima      { background: var(--c-purple-light); border-color: #7F77DD; }
+  .pain-card h4 { font-size: 13px; font-weight: 500; margin-bottom: 5px; }
+  .pain-card.sobrecarga h4 { color: #993C1D; }
+  .pain-card.calidad h4    { color: #633806; }
+  .pain-card.clima h4      { color: #3C3489; }
+  .pain-card p { font-size: 13px; color: var(--c-muted); }
+
+  .table-wrap { overflow-x: auto; margin: 0 0 24px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: var(--c-text);
+    color: #FAFAF8;
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  th:first-child { border-radius: 8px 0 0 0; }
+  th:last-child  { border-radius: 0 8px 0 0; }
+  td { padding: 10px 14px; border-bottom: 0.5px solid var(--c-border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #FAFAF8; }
+
+  .badge {
+    display: inline-block;
+    border-radius: 100px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .badge-pre { background: var(--c-teal-light); color: var(--c-teal-dark); }
+  .badge-vir { background: #E6F1FB; color: #0C447C; }
+  .badge-hi  { background: var(--c-coral-light); color: var(--c-coral); }
+
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 10px; top: 8px; bottom: 8px;
+    width: 1px; background: var(--c-border-strong);
+  }
+  .tl-item { position: relative; margin-bottom: 28px; }
+  .tl-dot {
+    position: absolute;
+    left: -22px; top: 4px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--c-bg);
+  }
+  .tl-dot.c  { background: #1D9E75; }
+  .tl-dot.m  { background: #BA7517; }
+  .tl-dot.l  { background: #7F77DD; }
+  .tl-label  { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+  .tl-label.c { color: #0F6E56; }
+  .tl-label.m { color: #854F0B; }
+  .tl-label.l { color: #534AB7; }
+  .tl-title  { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .tl-desc   { font-size: 13px; color: var(--c-muted); line-height: 1.6; }
+
+  .eval-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .eval-card {
+    background: var(--c-surface);
+    border: 0.5px solid var(--c-border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+  }
+  .eval-card-label {
+    font-size: 11px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+  .eval-card h4 { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .eval-card p  { font-size: 13px; color: var(--c-muted); }
+
+  .ind-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .ind-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: var(--c-surface);
+    border: 0.5px solid var(--c-border);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+  }
+  .ind-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--c-text);
+    color: #FAFAF8;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 500;
+  }
+  .ind-body h4  { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .ind-body p   { font-size: 13px; color: var(--c-muted); }
+
+  .mod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .mod-card {
+    background: var(--c-surface);
+    border: 0.5px solid var(--c-border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+  }
+  .mod-card h4 { font-size: 14px; font-weight: 500; margin-bottom: 10px; }
+  .mod-card ul { padding-left: 16px; }
+  .mod-card ul li { font-size: 13px; color: var(--c-muted); margin-bottom: 4px; }
+
+  .divider { height: 0.5px; background: var(--c-border); margin: 32px 0; }
+
+  .footer {
+    background: var(--c-text);
+    color: rgba(250,250,248,0.6);
+    padding: 36px 48px;
+    font-size: 13px;
+  }
+  .footer strong { color: #FAFAF8; font-weight: 500; }
+
+  @media (max-width: 640px) {
+    .hero, .section, .nav-bar, .footer { padding-left: 20px; padding-right: 20px; }
+    .hero { padding-top: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="hero-eyebrow">Propuesta de Formación · DEKO INC</p>
+  <h1>Del taller en crisis <em>al equipo que produce con sentido</em></h1>
+  <p class="hero-sub">Una propuesta de desarrollo humano y organizacional para los operarios de producción de DEKO INC, diseñada para transformar una crisis operativa en una oportunidad de aprendizaje colectivo.</p>
+  <div class="hero-chips">
+    <span class="chip">Operarios de producción</span>
+    <span class="chip">Modalidad mixta</span>
+    <span class="chip">3 meses</span>
+    <span class="chip">Evaluación continua</span>
+  </div>
+</header>
+
+<nav class="nav-bar" role="navigation" aria-label="Secciones de la propuesta">
+  <button class="nav-btn active" onclick="show('diagnostico', this)">1. Diagnóstico</button>
+  <button class="nav-btn" onclick="show('variables', this)">2. Variables y objetivos</button>
+  <button class="nav-btn" onclick="show('acciones', this)">3. Plan de acción</button>
+  <button class="nav-btn" onclick="show('metodologia', this)">4. Metodología</button>
+  <button class="nav-btn" onclick="show('evaluacion', this)">5. Evaluación</button>
+  <button class="nav-btn" onclick="show('indicadores', this)">6. Indicadores</button>
+</nav>
+
+<!-- SECCIÓN 1 -->
+<section id="diagnostico" class="section visible">
+  <p class="section-eyebrow" style="color: var(--c-coral);">Diagnóstico</p>
+  <h2 class="section-title">¿Cuál es el dolor real de DEKO INC?</h2>
+  <p class="section-lead">Tras triplicar sus ventas en apenas tres semanas gracias a la capacitación comercial, DEKO INC enfrenta una segunda crisis: el equipo de producción no fue preparado para responder a esa nueva demanda. Las consecuencias son visibles y urgentes.</p>
+
+  <div class="pain-grid">
+    <div class="pain-card sobrecarga">
+      <h4>Sobrecarga laboral</h4>
+      <p>Los operarios trabajan a un ritmo que supera su capacidad, sin herramientas para gestionar el tiempo ni distribuir tareas de manera efectiva.</p>
+    </div>
+    <div class="pain-card calidad">
+      <h4>Reducción de la calidad</h4>
+      <p>La presión sobre la producción ha afectado los estándares del producto. Lo que hizo famosa a DEKO INC está en riesgo: la calidad de sus muebles.</p>
+    </div>
+    <div class="pain-card clima">
+      <h4>Clima laboral tenso</h4>
+      <p>El estrés se ha instalado en el taller. Los operarios sienten la presión pero no tienen canales claros para comunicarlo ni recursos para manejarlo.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--c-text);">El bucle vicioso</h3>
+  <p style="font-size: 13px; color: var(--c-muted); max-width: 580px; margin-bottom: 24px; line-height: 1.65;">
+    Los tres dolores no son problemas independientes: se retroalimentan. Sin intervención, el ciclo se acelera solo.
+  </p>
+
+  <div style="background: var(--c-surface); border: 0.5px solid var(--c-border); border-radius: 16px; padding: 8px 0; overflow: hidden;">
+    <svg width="100%" viewBox="0 0 680 500" role="img">
+      <title>Bucle vicioso de DEKO INC</title>
+      <desc>Diagrama circular que muestra cómo la sobrecarga laboral, la reducción de calidad y el clima tenso se retroalimentan entre sí en DEKO INC.</desc>
+      <defs>
+        <marker id="bv-ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <marker id="bv-aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <marker id="bv-ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+
+      <!-- Arco coral: sobrecarga → calidad -->
+      <path d="M 196 178 C 80 220, 80 320, 196 350" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#bv-ac)" opacity="0.7">
+        <animate attributeName="stroke-dashoffset" from="0" to="-18" dur="2s" repeatCount="indefinite"/>
+      </path>
+
+      <!-- Arco amber: calidad → clima -->
+      <path d="M 296 408 C 340 455, 420 455, 470 408" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#bv-aa)" opacity="0.7">
+        <animate attributeName="stroke-dashoffset" from="0" to="-18" dur="2.4s" repeatCount="indefinite"/>
+      </path>
+
+      <!-- Arco purple: clima → sobrecarga -->
+      <path d="M 510 340 C 600 280, 570 170, 470 140" fill="none" stroke="#7F77DD" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#bv-ap)" opacity="0.7">
+        <animate attributeName="stroke-dashoffset" from="0" to="-18" dur="2.2s" repeatCount="indefinite"/>
+      </path>
+
+      <!-- Nodo 1: Sobrecarga (arriba izquierda) -->
+      <rect x="100" y="100" width="200" height="76" rx="12" fill="#FAECE7" stroke="#D85A30" stroke-width="0.5"/>
+      <text font-family="system-ui, sans-serif" font-size="14" font-weight="500" fill="#712B13" x="200" y="133" text-anchor="middle" dominant-baseline="central">Sobrecarga laboral</text>
+      <text font-family="system-ui, sans-serif" font-size="12" fill="#993C1D" x="200" y="155" text-anchor="middle" dominant-baseline="central">Más demanda, misma capacidad</text>
+
+      <!-- Nodo 2: Calidad (abajo izquierda) -->
+      <rect x="100" y="330" width="200" height="76" rx="12" fill="#FFF8EC" stroke="#BA7517" stroke-width="0.5"/>
+      <text font-family="system-ui, sans-serif" font-size="14" font-weight="500" fill="#412402" x="200" y="363" text-anchor="middle" dominant-baseline="central">Reducción de calidad</text>
+      <text font-family="system-ui, sans-serif" font-size="12" fill="#633806" x="200" y="385" text-anchor="middle" dominant-baseline="central">Errores, reprocesos, rechazos</text>
+
+      <!-- Nodo 3: Clima (derecha) -->
+      <rect x="390" y="215" width="200" height="76" rx="12" fill="#EEEDFE" stroke="#7F77DD" stroke-width="0.5"/>
+      <text font-family="system-ui, sans-serif" font-size="14" font-weight="500" fill="#26215C" x="490" y="248" text-anchor="middle" dominant-baseline="central">Clima laboral tenso</text>
+      <text font-family="system-ui, sans-serif" font-size="12" fill="#3C3489" x="490" y="270" text-anchor="middle" dominant-baseline="central">Estrés, desmotivación</text>
+
+      <!-- Etiquetas flechas -->
+      <text font-family="system-ui, sans-serif" font-size="11" fill="#993C1D" x="66" y="263" text-anchor="middle">presión sin</text>
+      <text font-family="system-ui, sans-serif" font-size="11" fill="#993C1D" x="66" y="276" text-anchor="middle">herramientas</text>
+
+      <text font-family="system-ui, sans-serif" font-size="11" fill="#633806" x="383" y="453" text-anchor="middle">baja moral,</text>
+      <text font-family="system-ui, sans-serif" font-size="11" fill="#633806" x="383" y="466" text-anchor="middle">más errores</text>
+
+      <text font-family="system-ui, sans-serif" font-size="11" fill="#3C3489" x="612" y="252" text-anchor="middle">nadie pide</text>
+      <text font-family="system-ui, sans-serif" font-size="11" fill="#3C3489" x="612" y="265" text-anchor="middle">ayuda</text>
+
+      <!-- Centro: detonante -->
+      <rect x="230" y="218" width="150" height="72" rx="10" fill="none" stroke="#C8C4B8" stroke-width="0.5" stroke-dasharray="4 3"/>
+      <text font-family="system-ui, sans-serif" font-size="11" fill="#6B6860" x="305" y="240" text-anchor="middle">Detonante</text>
+      <text font-family="system-ui, sans-serif" font-size="13" font-weight="500" fill="#1A1916" x="305" y="258" text-anchor="middle">Ventas triplicadas</text>
+      <text font-family="system-ui, sans-serif" font-size="11" fill="#6B6860" x="305" y="276" text-anchor="middle">sin preparar producción</text>
+
+      <!-- Flecha detonante → sobrecarga -->
+      <line x1="248" y1="218" x2="218" y2="180" stroke="#C8C4B8" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#bv-ac)" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div class="divider"></div>
+  <p style="font-size: 14px; color: var(--c-muted); max-width: 600px; line-height: 1.75;">
+    <strong style="color: var(--c-text);">Necesidad de formación identificada:</strong> los operarios requieren una formación que combine habilidades técnicas (gestión del tiempo, control de calidad) con habilidades socioemocionales (manejo del estrés, comunicación en equipo), en un formato accesible que no añada más carga a su jornada.
+  </p>
+</section>
+
+<!-- SECCIÓN 2 -->
+<section id="variables" class="section">
+  <p class="section-eyebrow" style="color: var(--c-amber);">Variables y objetivos</p>
+  <h2 class="section-title">¿Por qué llegamos hasta aquí?</h2>
+  <p class="section-lead">La crisis en producción no es un fallo de los operarios: es el resultado de una decisión organizacional que transformó las ventas sin anticipar el impacto en el eslabón productivo.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Variable</th>
+          <th>Descripción</th>
+          <th>Impacto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Crecimiento desbalanceado</strong></td>
+          <td>La capacitación fue solo para el área comercial. Producción quedó fuera del proceso.</td>
+          <td>Alto</td>
+        </tr>
+        <tr>
+          <td><strong>Ausencia de protocolos</strong></td>
+          <td>No existen guías de producción bajo alta demanda ni sistemas de priorización de tareas.</td>
+          <td>Alto</td>
+        </tr>
+        <tr>
+          <td><strong>Comunicación vertical rota</strong></td>
+          <td>Los operarios no tienen espacios para reportar bloqueos o proponer soluciones.</td>
+          <td>Medio</td>
+        </tr>
+        <tr>
+          <td><strong>Falta de formación socioemocional</strong></td>
+          <td>No hay herramientas para gestionar el estrés o la carga emocional del trabajo bajo presión.</td>
+          <td>Medio</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+  <h3 style="font-size: 16px; font-weight: 500; margin-bottom: 20px;">Objetivos de formación</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon" style="background: var(--c-teal-light); color: var(--c-teal);">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <h3>Gestionar la carga de trabajo bajo alta demanda</h3>
+      <p>Que cada operario cuente con herramientas prácticas para organizar su trabajo y priorizar tareas bajo alta demanda.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background: var(--c-amber-light); color: var(--c-amber);">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      </div>
+      <h3>Sostener los estándares de calidad del proceso productivo</h3>
+      <p>Que el equipo comprenda los estándares de calidad como parte de su identidad profesional, no como una exigencia externa.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background: var(--c-purple-light); color: var(--c-purple);">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <h3>Comunicar bloqueos y propuestas de mejora en el equipo</h3>
+      <p>Que los operarios desarrollen habilidades para comunicar bloqueos, proponer mejoras y apoyarse mutuamente.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background: var(--c-coral-light); color: var(--c-coral);">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      </div>
+      <h3>Regular las respuestas emocionales ante situaciones de estrés laboral</h3>
+      <p>Que el equipo cuente con estrategias concretas de regulación emocional para trabajar con bienestar, incluso en momentos de alta presión.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 3 -->
+<section id="acciones" class="section">
+  <p class="section-eyebrow" style="color: var(--c-teal);">Plan de acción</p>
+  <h2 class="section-title">¿Qué vamos a hacer y cuándo?</h2>
+  <p class="section-lead">El plan está estructurado en tres horizontes temporales para garantizar que las acciones tengan profundidad y no se queden en intervenciones aisladas.</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot c"></div>
+      <p class="tl-label c">Corto plazo · Semanas 1–4</p>
+      <p class="tl-title">Intervención de emergencia y diagnóstico participativo</p>
+      <p class="tl-desc">Jornada de escucha con los operarios para identificar sus propias prioridades. Introducción a técnicas de organización del trabajo (tableros visuales, priorización por urgencia/impacto). Primera sesión de bienestar: reconocimiento del estrés y herramientas básicas de regulación.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot m"></div>
+      <p class="tl-label m">Mediano plazo · Meses 2–3</p>
+      <p class="tl-title">Formación en calidad, comunicación y trabajo en equipo</p>
+      <p class="tl-desc">Taller de control de calidad desde el oficio: ¿qué significa hacer bien un mueble? Módulo de comunicación asertiva: cómo reportar bloqueos y proponer mejoras al supervisor. Círculos de práctica quincenales donde el equipo reflexiona sobre lo aprendido y lo aplica al trabajo real.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot l"></div>
+      <p class="tl-label l">Largo plazo · Mes 4 en adelante</p>
+      <p class="tl-title">Consolidación y cultura de mejora continua</p>
+      <p class="tl-desc">Creación de protocolos de producción construidos por el propio equipo. Formación de multiplicadores internos: operarios que repliquen lo aprendido con sus compañeros. Vinculación del área de producción al ciclo de formación continua de DEKO INC.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 4 -->
+<section id="metodologia" class="section">
+  <p class="section-eyebrow" style="color: var(--c-purple);">Metodología</p>
+  <h2 class="section-title">¿Cómo vamos a aprender?</h2>
+  <p class="section-lead">La propuesta combina tres modalidades de manera estratégica según el tipo de contenido y la disponibilidad del equipo. No toda la formación requiere salir del taller.</p>
+
+  <!-- Población objetivo -->
+  <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 12px;">Población objetivo</h3>
+  <div style="background: var(--c-surface); border: 0.5px solid var(--c-border); border-radius: var(--radius-lg); padding: 20px 24px; margin-bottom: 32px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px;">
+      <div>
+        <p style="font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-muted); margin-bottom: 4px;">Quiénes son</p>
+        <p style="font-size: 14px; font-weight: 500; color: var(--c-text);">Operarios de producción</p>
+        <p style="font-size: 13px; color: var(--c-muted);">Área de manufactura de muebles, DEKO INC</p>
+      </div>
+      <div>
+        <p style="font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-muted); margin-bottom: 4px;">Tamaño del grupo</p>
+        <p style="font-size: 14px; font-weight: 500; color: var(--c-text);">Aprox. 15–20 personas</p>
+        <p style="font-size: 13px; color: var(--c-muted);">Divididas en subgrupos de máx. 10</p>
+      </div>
+      <div>
+        <p style="font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-muted); margin-bottom: 4px;">Perfil de acceso</p>
+        <p style="font-size: 14px; font-weight: 500; color: var(--c-text);">Celular propio</p>
+        <p style="font-size: 13px; color: var(--c-muted);">Sin acceso garantizado a computador</p>
+      </div>
+      <div>
+        <p style="font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-muted); margin-bottom: 4px;">Disponibilidad</p>
+        <p style="font-size: 14px; font-weight: 500; color: var(--c-text);">Jornada laboral activa</p>
+        <p style="font-size: 13px; color: var(--c-muted);">Sesiones en pausas o al inicio/cierre de turno</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tarjetas de modalidad -->
+  <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 12px;">Modalidades de formación</h3>
+  <div class="mod-grid" style="margin-bottom: 32px;">
+    <div class="mod-card">
+      <span class="badge badge-pre" style="margin-bottom: 12px; display: inline-block;">Presencial</span>
+      <h4>Sesiones en el taller</h4>
+      <ul>
+        <li>Diagnóstico participativo inicial</li>
+        <li>Talleres de calidad del oficio</li>
+        <li>Círculos de práctica quincenales</li>
+        <li>Cierre y celebración de logros</li>
+      </ul>
+    </div>
+    <div class="mod-card">
+      <span class="badge badge-vir" style="margin-bottom: 12px; display: inline-block;">Virtual asincrónica</span>
+      <h4>Cápsulas de aprendizaje</h4>
+      <ul>
+        <li>Videos cortos (5–10 min) por módulo</li>
+        <li>Ejercicios de reflexión en formulario</li>
+        <li>Canal de WhatsApp para preguntas</li>
+        <li>Material descargable por sesión</li>
+      </ul>
+    </div>
+    <div class="mod-card">
+      <span class="badge badge-hi" style="margin-bottom: 12px; display: inline-block;">Híbrida</span>
+      <h4>Práctica acompañada</h4>
+      <ul>
+        <li>Aplicación de lo aprendido en el puesto</li>
+        <li>Seguimiento semanal con el facilitador</li>
+        <li>Bitácora de aprendizaje individual</li>
+        <li>Retroalimentación entre pares</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Tabla logística -->
+  <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 12px;">Requerimientos logísticos por modalidad</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Aspecto</th>
+          <th>Presencial</th>
+          <th>Virtual asincrónica</th>
+          <th>Híbrida</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Espacio físico</strong></td>
+          <td>Sala de reuniones o zona habilitada en el taller. Sillas móviles, sin mesas fijas. Mín. 30 m².</td>
+          <td>No requiere espacio físico específico. Cada participante accede desde donde esté.</td>
+          <td>El puesto de trabajo habitual del operario. No se requiere sala adicional.</td>
+        </tr>
+        <tr>
+          <td><strong>Equipos y tecnología</strong></td>
+          <td>Tablero o superficie para escribir. Marcadores. Papel kraft o cartulinas. Opcional: proyector.</td>
+          <td>Celular con datos o Wi-Fi. Plataforma: WhatsApp + Google Forms + video en Drive o YouTube no listado.</td>
+          <td>Celular del participante. Bitácora física (cuadernillo) o formulario digital según preferencia.</td>
+        </tr>
+        <tr>
+          <td><strong>Duración por sesión</strong></td>
+          <td>60–90 minutos. Máximo 2 sesiones por semana para no interferir con producción.</td>
+          <td>Autodirigido. Cápsulas de 5–10 min. Disponibles 24/7. Plazo de respuesta: 72 horas.</td>
+          <td>15–20 min de reflexión en el puesto. Seguimiento semanal de 30 min con facilitador.</td>
+        </tr>
+        <tr>
+          <td><strong>Facilitador requerido</strong></td>
+          <td>Sí. Presencia obligatoria. Puede ser formador interno o externo con perfil en desarrollo humano.</td>
+          <td>No en tiempo real. El facilitador responde dudas en máx. 24 horas por WhatsApp.</td>
+          <td>Sí, para el seguimiento semanal. Puede hacerse por llamada o encuentro breve en planta.</td>
+        </tr>
+        <tr>
+          <td><strong>Materiales necesarios</strong></td>
+          <td>Guías impresas (1 por participante), tarjetas de actividades, tablero de seguimiento grupal.</td>
+          <td>Videos grabados, formularios de Google, PDFs livianos (menos de 2 MB para facilitar descarga).</td>
+          <td>Bitácora de aprendizaje (física o digital), rúbrica de autoevaluación por sesión.</td>
+        </tr>
+        <tr>
+          <td><strong>Consideraciones especiales</strong></td>
+          <td>Coordinar con producción para no afectar turnos. Priorizar horario de inicio o cierre de jornada.</td>
+          <td>Garantizar conectividad mínima o entregar material descargado previamente en caso de zonas sin señal.</td>
+          <td>El seguimiento no debe percibirse como supervisión. Encuadrarlo como acompañamiento voluntario.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECCIÓN 5 -->
+<section id="evaluacion" class="section">
+  <p class="section-eyebrow" style="color: var(--c-amber);">Evaluación</p>
+  <h2 class="section-title">¿Cómo sabremos que funcionó?</h2>
+  <p class="section-lead">La evaluación no es un examen al final: es un proceso continuo que permite ajustar la formación en tiempo real. Usamos cuatro momentos evaluativos distintos.</p>
+
+  <div class="eval-grid">
+    <div class="eval-card">
+      <p class="eval-card-label" style="color: var(--c-teal);">Diagnóstica</p>
+      <h4>Antes de empezar</h4>
+      <p>Encuesta de autopercepción y entrevista grupal para identificar conocimientos previos, miedos y expectativas del equipo frente al proceso formativo.</p>
+    </div>
+    <div class="eval-card">
+      <p class="eval-card-label" style="color: var(--c-amber);">Formativa</p>
+      <h4>Durante el proceso</h4>
+      <p>Revisión de bitácoras personales, observación en los círculos de práctica y cuestionarios de salida al final de cada sesión (máximo 3 preguntas).</p>
+    </div>
+    <div class="eval-card">
+      <p class="eval-card-label" style="color: var(--c-purple);">Sumativa</p>
+      <h4>Al finalizar cada módulo</h4>
+      <p>Reto práctico aplicado: cada operario demuestra cómo usa lo aprendido en una situación real de su puesto. No hay respuestas correctas únicas.</p>
+    </div>
+    <div class="eval-card">
+      <p class="eval-card-label" style="color: var(--c-coral);">De impacto</p>
+      <h4>A los 3 meses</h4>
+      <p>Comparación de indicadores de producción (calidad, tiempos) y clima laboral antes y después. Entrevista de cierre con cada operario.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 6 -->
+<section id="indicadores" class="section">
+  <p class="section-eyebrow" style="color: var(--c-teal);">Indicadores de efectividad</p>
+  <h2 class="section-title">¿Cómo medimos el éxito?</h2>
+  <p class="section-lead">Los indicadores están diseñados para medir tanto los aprendizajes individuales como los cambios organizacionales que la formación debe generar.</p>
+
+  <div class="ind-list">
+    <div class="ind-item">
+      <div class="ind-num">1</div>
+      <div class="ind-body">
+        <h4>Tasa de participación</h4>
+        <p>Al menos el 85% del equipo de producción completa los tres módulos de formación en el tiempo establecido.</p>
+      </div>
+    </div>
+    <div class="ind-item">
+      <div class="ind-num">2</div>
+      <div class="ind-body">
+        <h4>Percepción de bienestar</h4>
+        <p>Aumento del 30% en el índice de clima laboral medido con encuesta antes y después del proceso formativo.</p>
+      </div>
+    </div>
+    <div class="ind-item">
+      <div class="ind-num">3</div>
+      <div class="ind-body">
+        <h4>Reducción de reprocesos</h4>
+        <p>Disminución del 20% en los productos rechazados por calidad en los dos meses posteriores a la formación.</p>
+      </div>
+    </div>
+    <div class="ind-item">
+      <div class="ind-num">4</div>
+      <div class="ind-body">
+        <h4>Aplicación práctica</h4>
+        <p>El 80% de los operarios demuestra al menos una herramienta aprendida aplicada en su puesto durante el reto final.</p>
+      </div>
+    </div>
+    <div class="ind-item">
+      <div class="ind-num">5</div>
+      <div class="ind-body">
+        <h4>Comunicación interna</h4>
+        <p>Registro de al menos 3 propuestas de mejora generadas por operarios al término del proceso, usando los canales establecidos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p><strong>Propuesta elaborada para:</strong> Formador de Formadores — Compensar &nbsp;·&nbsp; Ciclo 620 &nbsp;·&nbsp; 19 de junio de 2026</p>
+  <p style="margin-top: 6px;">Caso: <strong>DEKO INC — La magia de las ventas y el enigma del taller</strong></p>
+  <p style="margin-top: 16px; padding-top: 16px; border-top: 0.5px solid rgba(255,255,255,0.1); font-size: 12px; color: rgba(250,250,248,0.4);">Elaborado por <strong style="color: rgba(250,250,248,0.65);">Sabrina Ramírez</strong> &nbsp;·&nbsp; Diseñado con <strong style="color: rgba(250,250,248,0.65);">Claude AI</strong></p>
+</footer>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('visible'); });
+    document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.getElementById(id).classList.add('visible');
+    btn.classList.add('active');
+    window.scrollTo({ top: document.querySelector('.nav-bar').offsetTop - 10, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
